@@ -59,3 +59,27 @@ def test_detects_rate_limit_page_without_retrying():
             Settings(verify_public_dns=False),
         )
     assert error.value.code == ErrorCode.RATE_LIMITED
+
+
+def test_parses_mmecoa_wechat_image():
+    html = """
+    <html>
+      <head><meta property="og:title" content="新图片 CDN"></head>
+      <body>
+        <div id="js_content">
+          <p>正文内容足够长。</p>
+          <img data-src="https://mmecoa.qpic.cn/mmecoa_png/example/640?from=appmsg">
+        </div>
+      </body>
+    </html>
+    """
+
+    article = parse_wechat_article(
+        html,
+        "https://mp.weixin.qq.com/s/abc",
+        Settings(verify_public_dns=False),
+    )
+
+    assert len(article.images) == 1
+    assert article.images[0].source_url.startswith("https://mmecoa.qpic.cn/mmecoa_png/")
+    assert 'data-archive-image="1"' in article.content_html
