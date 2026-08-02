@@ -45,6 +45,7 @@ class Settings:
     allowed_image_hosts: Tuple[str, ...] = (
         "mmbiz.qpic.cn",
         "mmbiz.qlogo.cn",
+        "mmecoa.qpic.cn",
     )
     page_connect_timeout_seconds: float = 10.0
     page_read_timeout_seconds: float = 20.0

@@ -4,7 +4,7 @@ from wechat_archiver.errors import ArchiveError, ErrorCode
 from wechat_archiver.url_policy import normalize_article_url, normalize_image_url
 
 ARTICLE_HOSTS = ("mp.weixin.qq.com",)
-IMAGE_HOSTS = ("mmbiz.qpic.cn", "mmbiz.qlogo.cn")
+IMAGE_HOSTS = ("mmbiz.qpic.cn", "mmbiz.qlogo.cn", "mmecoa.qpic.cn")
 
 
 def test_normalizes_short_article_and_drops_tracking_query():
@@ -46,3 +46,12 @@ def test_rejects_external_image_host():
             IMAGE_HOSTS,
         )
     assert error.value.code == ErrorCode.UNSUPPORTED_URL
+
+
+def test_normalizes_mmecoa_wechat_image_host():
+    result = normalize_image_url(
+        "https://mmecoa.qpic.cn/mmecoa_png/example/640?from=appmsg",
+        "https://mp.weixin.qq.com/s/abc",
+        IMAGE_HOSTS,
+    )
+    assert result == "https://mmecoa.qpic.cn/mmecoa_png/example/640?from=appmsg"

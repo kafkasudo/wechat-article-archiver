@@ -9,7 +9,10 @@ from markdownify import markdownify
 from ..errors import ArchiveError, ErrorCode
 from ..models import ParsedArticle
 
-REMOTE_IMAGE_PATTERN = re.compile(r"https?://(?:mmbiz\.qpic\.cn|mmbiz\.qlogo\.cn)", re.I)
+REMOTE_IMAGE_PATTERN = re.compile(
+    r"https?://(?:mmbiz\.qpic\.cn|mmbiz\.qlogo\.cn|mmecoa\.qpic\.cn)",
+    re.I,
+)
 
 
 def _yaml_string(value: str) -> str:
